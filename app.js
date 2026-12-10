@@ -17,11 +17,11 @@
   };
 
   var MEMBERS = [
-    { id: 'BBH-100001', name: 'Jane Sample', dob: '1968-04-12', mrn: 'MRN-0001', plan: 'Bluebonnet Gold PPO (fictional)' },
-    { id: 'BBH-100002', name: 'Maria Testcase', dob: '1975-09-30', mrn: 'MRN-0002', plan: 'Bluebonnet Silver HMO (fictional)' },
-    { id: 'BBH-100003', name: 'Linda Placeholder', dob: '1959-01-22', mrn: 'MRN-0003', plan: 'Bluebonnet Medicare Advantage (fictional)' },
-    { id: 'BBH-100004', name: 'Ann Example', dob: '1982-06-05', mrn: 'MRN-0004', plan: 'Bluebonnet Gold PPO (fictional)' },
-    { id: 'BBH-100005', name: 'Rosa Fictitious', dob: '1964-11-18', mrn: 'MRN-0005', plan: 'Bluebonnet Bronze EPO (fictional)' }
+    { id: 'BBH-100001', name: 'Jane Sample', dob: '1968-04-12', mrn: 'M100001', plan: 'Bluebonnet Gold PPO (fictional)' },
+    { id: 'BBH-100002', name: 'Maria Testcase', dob: '1975-09-30', mrn: 'M100002', plan: 'Bluebonnet Silver HMO (fictional)' },
+    { id: 'BBH-100003', name: 'Linda Placeholder', dob: '1959-01-22', mrn: 'M100003', plan: 'Bluebonnet Medicare Advantage (fictional)' },
+    { id: 'BBH-100004', name: 'Ann Example', dob: '1982-06-05', mrn: 'M100004', plan: 'Bluebonnet Gold PPO (fictional)' },
+    { id: 'BBH-100005', name: 'Rosa Fictitious', dob: '1964-11-18', mrn: 'M100005', plan: 'Bluebonnet Bronze EPO (fictional)' }
   ];
 
   var DRUGS = {
@@ -113,7 +113,13 @@
       'Pended': 'Additional information requested from provider.', 'Approved': 'Request approved per medical policy criteria.',
       'Denied': 'Request denied. Denial letter issued.' }[s] || '';
   }
-  function ensureSeed() { if (!localStorage.getItem(K.seeded)) seed(); }
+  function ensureSeed() {
+    if (!localStorage.getItem(K.seeded)) { seed(); return; }
+    // One-time fix for browsers seeded before MRNs moved from MRN-000N to M10000N: refresh each stored request's MRN from its member.
+    var r = load(K.requests, []), changed = false;
+    r.forEach(function (q) { var m = member(q.memberId); if (m && q.mrn !== m.mrn) { q.mrn = m.mrn; changed = true; } });
+    if (changed) save(K.requests, r);
+  }
   function allReqs() { ensureSeed(); return load(K.requests, []); }
   function getReq(ref) { var r = allReqs(); for (var i = 0; i < r.length; i++) if (r[i].ref === ref) return r[i]; return null; }
   function putReq(req) { var r = allReqs(), found = false; for (var i = 0; i < r.length; i++) if (r[i].ref === req.ref) { r[i] = req; found = true; } if (!found) r.unshift(req); save(K.requests, r); }
@@ -265,7 +271,7 @@
       $('member-results-body').innerHTML = list.length ? list.map(function (m) {
         return '<tr id="member-row-' + m.id + '"><td class="ref">' + m.id + '</td><td>' + esc(m.name) + '</td><td>' + fmtDate(m.dob) + '</td><td>' + m.mrn + '</td><td>' + esc(m.plan) + '<br><span class="hint">Eligibility: Active (simulated)</span></td>' +
           '<td><a class="btn btn-secondary" id="start-pa-' + m.id + '" href="new-pa.html?member=' + m.id + '">Start PA</a></td></tr>';
-      }).join('') : '<tr><td colspan="6">No matching synthetic member. Try “Jane”, “MRN-0001”, or “BBH-100001”.</td></tr>';
+      }).join('') : '<tr><td colspan="6">No matching synthetic member. Try “Jane”, “M100001”, or “BBH-100001”.</td></tr>';
     }
     $('member-lookup-form').addEventListener('submit', function (e) {
       e.preventDefault();
