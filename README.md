@@ -48,7 +48,7 @@ Each click of **Simulate payer decision** (`#simulate-decision-btn`) advances on
 4. Click `#simulate-decision-btn` three times (In review → Pended → Denied). Click `#view-denial-letter-link`, read `#denial-reason`, `#denial-appeal-deadline`, `#denial-p2p`.
 5. Click `#appeal-from-letter-link`, set `#appeal-her2-status` = HER2-low, check `#appeal-prior-therapies` boxes (e.g. `#appeal-prior-taxane`, `#appeal-prior-ai`), fill `#appeal-contact-phone`, `#appeal-reason`, check `#appeal-attest`, click `#appeal-submit`; read `#appeal-ref-number`, open `#appeal-view-status-link` and click `#simulate-decision-btn` twice → **Appeal approved**.
 
-(Happy path alternative: in step 3 choose HER2-low and check prior therapies → three clicks end in **Approved**.)
+(Happy path alternative: in step 3 choose HER2-low and check prior therapies → two clicks (Submitted → In review → Approved) end in **Approved**; Pended only appears when documentation is missing.)
 
 ## Element-id conventions
 - kebab-case, prefixed by page/section: `login-*`, `member-*`, `auth-*`, `pa-*`, `confirmation-*`, `status-*`, `respond-*`, `denial-*`, `appeal-*`, `nav-*`.
