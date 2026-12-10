@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard · Bluebonnet Health Plan (Demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232a3f8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" id="demo-banner" role="note">DEMO / SYNTHETIC DATA ONLY — Bluebonnet Health Plan is a fictional payer. No real patients, PHI, payers, or coverage decisions.</div>
+<header class="site-header" id="site-header"></header>
+<main id="main" tabindex="-1">
+
+<h1 id="page-title">Dashboard</h1>
+<p class="subtitle">Lone Star Breast Oncology (synthetic practice) · Dr. Alex Demo, MD · NPI 1234567893</p>
+<section class="grid grid-4" aria-label="Authorization summary">
+  <div class="card stat"><div class="num" id="stat-total">0</div><div class="lbl">Total requests</div></div>
+  <div class="card stat"><div class="num" id="stat-open">0</div><div class="lbl">Open / in progress</div></div>
+  <div class="card stat"><div class="num" id="stat-approved">0</div><div class="lbl">Approved</div></div>
+  <div class="card stat"><div class="num" id="stat-denied">0</div><div class="lbl">Denied</div></div>
+</section>
+<section class="card" aria-labelledby="lookup-heading">
+  <h2 id="lookup-heading">Member lookup &amp; eligibility</h2>
+  <form id="member-lookup-form" role="search" class="btn-row" novalidate>
+    <div class="field" style="flex:1;min-width:220px;margin:0">
+      <label for="member-search">Member ID, name, or MRN <span class="hint">(e.g. BBH-100001, Jane Sample, MRN-0001; leave blank to list all)</span></label>
+      <input type="search" id="member-search" name="memberSearch" autocomplete="off">
+    </div>
+    <button type="submit" class="btn" id="member-search-btn" style="align-self:flex-end">Search</button>
+  </form>
+  <div id="member-results" hidden style="margin-top:16px">
+    <p id="member-results-count" class="hint" aria-live="polite"></p>
+    <div class="table-wrap"><table id="member-results-table">
+      <thead><tr><th scope="col">Member ID</th><th scope="col">Name</th><th scope="col">DOB</th><th scope="col">MRN</th><th scope="col">Plan</th><th scope="col">Action</th></tr></thead>
+      <tbody id="member-results-body"></tbody></table></div>
+  </div>
+</section>
+<section class="card" aria-labelledby="auth-heading">
+  <div class="btn-row" style="justify-content:space-between;margin-bottom:12px">
+    <h2 id="auth-heading" style="margin:0">Prior authorizations</h2>
+    <a class="btn" id="new-pa-btn" href="new-pa.html">+ New prior authorization</a>
+  </div>
+  <div class="table-wrap"><table id="auth-table">
+    <thead><tr><th scope="col">Reference #</th><th scope="col">Member</th><th scope="col">Drug</th><th scope="col">Submitted</th><th scope="col">Status</th></tr></thead>
+    <tbody id="auth-table-body"></tbody></table></div>
+</section>
+</main>
+<footer class="site-footer" id="site-footer"><p>© 2026 Bluebonnet Health Plan — a <strong>fictional</strong> payer portal built for an oncology product demo. All members, providers, policies and decisions are synthetic. <a href="#reset" id="footer-reset-link" data-action="reset">Reset demo data</a></p></footer>
+<div id="status-live" class="skip-link" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

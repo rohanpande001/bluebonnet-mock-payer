@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Submit appeal · Bluebonnet Health Plan (Demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232a3f8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="appeal">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" id="demo-banner" role="note">DEMO / SYNTHETIC DATA ONLY — Bluebonnet Health Plan is a fictional payer. No real patients, PHI, payers, or coverage decisions.</div>
+<header class="site-header" id="site-header"></header>
+<main id="main" tabindex="-1">
+
+<div id="appeal-body">
+  <h1 id="page-title">Submit an appeal</h1>
+  <p class="subtitle">First-level provider appeal of a prior authorization denial (synthetic).</p>
+  <section class="card" id="appeal-original"><h2>Original determination</h2><div id="appeal-original-summary"></div></section>
+  <div class="alert alert-error" id="appeal-error-summary" role="alert" tabindex="-1" hidden></div>
+  <form id="appeal-form" name="appeal" novalidate>
+    <section class="card">
+      <div class="grid grid-2">
+        <div class="field"><label for="appeal-ref">PA reference number</label><input type="text" id="appeal-ref" name="paReference" readonly></div>
+        <fieldset style="margin:0"><legend>Appeal type</legend>
+          <label class="check" for="appeal-type-standard"><input type="radio" id="appeal-type-standard" name="appealType" value="standard" checked> Standard (30 days)</label>
+          <label class="check" for="appeal-type-expedited"><input type="radio" id="appeal-type-expedited" name="appealType" value="expedited"> Expedited (72 hours)</label>
+        </fieldset>
+        <div class="field"><label for="appeal-contact-name">Contact name <span class="req">*</span></label>
+          <input type="text" id="appeal-contact-name" name="contactName" aria-describedby="appeal-contact-name-error"><span class="field-error" id="appeal-contact-name-error"></span></div>
+        <div class="field"><label for="appeal-contact-phone">Callback phone <span class="req">*</span></label>
+          <input type="tel" id="appeal-contact-phone" name="contactPhone" placeholder="555-010-0199" aria-describedby="appeal-contact-phone-error"><span class="field-error" id="appeal-contact-phone-error"></span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Updated clinical documentation</h2>
+      <div class="field"><label for="appeal-her2-status">HER2 status</label><select id="appeal-her2-status" name="her2Status"></select></div>
+      <fieldset><legend>Prior therapies</legend><div class="check-grid" id="appeal-prior-therapies"></div></fieldset>
+      <div class="field"><label for="appeal-reason">Basis for appeal <span class="req">*</span> <span class="hint">(min. 20 characters)</span></label>
+        <textarea id="appeal-reason" name="appealReason" aria-describedby="appeal-reason-error"></textarea><span class="field-error" id="appeal-reason-error"></span></div>
+      <div class="field"><label for="appeal-attachments">Supporting documents <span class="hint">(placeholder — not uploaded)</span></label>
+        <input type="file" id="appeal-attachments" name="attachments" multiple><span class="hint" id="appeal-attachments-list" aria-live="polite"></span></div>
+      <label class="check" for="appeal-p2p-request"><input type="checkbox" id="appeal-p2p-request" name="peerToPeer"> Also request a peer-to-peer review with a medical director</label>
+    </section>
+    <section class="card">
+      <label class="check" for="appeal-attest"><input type="checkbox" id="appeal-attest" name="attest" aria-describedby="appeal-attest-error"> I attest this appeal uses synthetic demo data only. <span class="req">*</span></label>
+      <span class="field-error" id="appeal-attest-error"></span>
+      <div class="btn-row" style="margin-top:14px"><button type="submit" class="btn" id="appeal-submit">Submit appeal</button>
+        <a class="btn btn-secondary" id="appeal-cancel" href="dashboard.html">Cancel</a></div>
+    </section>
+  </form>
+  <section class="card" id="appeal-confirmation" tabindex="-1" hidden>
+    <h2>Appeal submitted</h2>
+    <p>Your appeal reference number is:</p>
+    <p><span class="ref big-ref" id="appeal-ref-number"></span></p>
+    <div class="btn-row"><a class="btn" id="appeal-view-status-link" href="dashboard.html">View request status</a>
+      <a class="btn btn-secondary" href="dashboard.html" id="appeal-back-dashboard-link">Back to dashboard</a></div>
+  </section>
+</div>
+</main>
+<footer class="site-footer" id="site-footer"><p>© 2026 Bluebonnet Health Plan — a <strong>fictional</strong> payer portal built for an oncology product demo. All members, providers, policies and decisions are synthetic. <a href="#reset" id="footer-reset-link" data-action="reset">Reset demo data</a></p></footer>
+<div id="status-live" class="skip-link" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

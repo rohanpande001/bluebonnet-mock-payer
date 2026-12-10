@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request submitted · Bluebonnet Health Plan (Demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232a3f8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="confirmation">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" id="demo-banner" role="note">DEMO / SYNTHETIC DATA ONLY — Bluebonnet Health Plan is a fictional payer. No real patients, PHI, payers, or coverage decisions.</div>
+<header class="site-header" id="site-header"></header>
+<main id="main" tabindex="-1">
+
+<div id="confirmation-body" class="card">
+  <h1 id="page-title">Prior authorization submitted</h1>
+  <p>Your request was received. Your reference number is:</p>
+  <p><span class="ref big-ref" id="confirmation-ref-number">—</span></p>
+  <dl class="details" id="confirmation-summary"></dl>
+  <div class="btn-row" style="margin-top:18px">
+    <a class="btn" id="view-status-link" href="dashboard.html">View request status</a>
+    <a class="btn btn-secondary" id="back-to-dashboard-link" href="dashboard.html">Back to dashboard</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer" id="site-footer"><p>© 2026 Bluebonnet Health Plan — a <strong>fictional</strong> payer portal built for an oncology product demo. All members, providers, policies and decisions are synthetic. <a href="#reset" id="footer-reset-link" data-action="reset">Reset demo data</a></p></footer>
+<div id="status-live" class="skip-link" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

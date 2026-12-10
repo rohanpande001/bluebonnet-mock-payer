@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Request status · Bluebonnet Health Plan (Demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232a3f8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="status">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="demo-banner" id="demo-banner" role="note">DEMO / SYNTHETIC DATA ONLY — Bluebonnet Health Plan is a fictional payer. No real patients, PHI, payers, or coverage decisions.</div>
+<header class="site-header" id="site-header"></header>
+<main id="main" tabindex="-1">
+
+<div id="status-body">
+  <p><a href="dashboard.html" id="back-to-dashboard-link">← Back to dashboard</a></p>
+  <h1 id="page-title">Request <span class="ref" id="status-ref"></span></h1>
+  <p class="subtitle">Current status: <span id="status-badge-wrap"></span> <span id="status-current-text" class="skip-link"></span></p>
+  <section class="card" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Progress</h2>
+    <ol class="timeline" id="status-timeline"></ol>
+  </section>
+  <section class="card" aria-labelledby="decision-heading">
+    <h2 id="decision-heading">Decision</h2>
+    <div id="decision-panel"></div>
+    <div class="btn-row" style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px">
+      <button type="button" class="btn btn-accent" id="simulate-decision-btn">Simulate payer decision</button>
+      <span class="hint" id="simulate-next-hint"></span>
+    </div>
+    <p class="hint">Demo control: each click advances the request one step using a fixed, fictional rule (missing HER2 status or no prior therapy documented ⇒ Pended, then Denied if still missing).</p>
+  </section>
+  <section class="card" id="pend-response" aria-labelledby="pend-heading" hidden>
+    <h2 id="pend-heading">Respond to request for information</h2>
+    <form id="pend-response-form" novalidate>
+      <div class="field"><label for="respond-her2-status">HER2 status</label><select id="respond-her2-status" name="her2Status"></select></div>
+      <fieldset><legend>Prior therapies</legend><div class="check-grid" id="respond-prior-therapies"></div></fieldset>
+      <div class="field"><label for="respond-note">Note to reviewer <span class="hint">(optional)</span></label><input type="text" id="respond-note" name="note"></div>
+      <button type="submit" class="btn" id="respond-submit">Submit additional information</button>
+    </form>
+  </section>
+  <section class="card" aria-labelledby="details-heading">
+    <h2 id="details-heading">Request details</h2>
+    <dl class="details" id="status-details"></dl>
+  </section>
+  <section class="card" aria-labelledby="history-heading">
+    <h2 id="history-heading">History</h2>
+    <ul class="history" id="status-history"></ul>
+  </section>
+</div>
+</main>
+<footer class="site-footer" id="site-footer"><p>© 2026 Bluebonnet Health Plan — a <strong>fictional</strong> payer portal built for an oncology product demo. All members, providers, policies and decisions are synthetic. <a href="#reset" id="footer-reset-link" data-action="reset">Reset demo data</a></p></footer>
+<div id="status-live" class="skip-link" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
