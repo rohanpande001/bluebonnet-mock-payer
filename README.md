@@ -24,11 +24,11 @@ Use **Reset demo data** (header or footer) to restore the original synthetic rec
 ## Synthetic members
 | Member ID | Name | DOB | MRN |
 |---|---|---|---|
-| BBH-100001 | Jane Sample | 1968-04-12 | MRN-0001 |
-| BBH-100002 | Maria Testcase | 1975-09-30 | MRN-0002 |
-| BBH-100003 | Linda Placeholder | 1959-01-22 | MRN-0003 |
-| BBH-100004 | Ann Example | 1982-06-05 | MRN-0004 |
-| BBH-100005 | Rosa Fictitious | 1964-11-18 | MRN-0005 |
+| BBH-100001 | Jane Sample | 1968-04-12 | M100001 |
+| BBH-100002 | Maria Testcase | 1975-09-30 | M100002 |
+| BBH-100003 | Linda Placeholder | 1959-01-22 | M100003 |
+| BBH-100004 | Ann Example | 1982-06-05 | M100004 |
+| BBH-100005 | Rosa Fictitious | 1964-11-18 | M100005 |
 
 Provider: Dr. Alex Demo, MD · NPI 1234567893 (CMS example number) · Lone Star Breast Oncology (synthetic).
 
